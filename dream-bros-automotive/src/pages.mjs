@@ -8,12 +8,11 @@ const area = (c) => c.serviceArea.join(' and ');
 /* ───────────────────────── Home ───────────────────────── */
 
 const intro = (ctx) => `<div class="intro" data-intro aria-hidden="true">
+  <div class="intro__lights"><i></i><i></i></div>
   <div class="intro__logo">
     <img src="${ctx.asset('img/brand/logo-on-dark-900.webp')}" width="900" height="260" alt="">
     <span class="intro__shine"></span>
   </div>
-  <div class="intro__line"></div>
-  <p class="intro__tag">${esc(ctx.config.tagline)}</p>
   <button class="intro__skip" type="button" data-intro-skip tabindex="-1">Skip</button>
 </div>`;
 
