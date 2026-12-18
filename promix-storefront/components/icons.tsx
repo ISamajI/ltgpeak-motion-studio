@@ -1,0 +1,11 @@
+const base = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+export const SearchIcon = () => (<svg {...base}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>);
+export const BagIcon = () => (<svg {...base}><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>);
+export const UserIcon = () => (<svg {...base}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>);
+export const MenuIcon = () => (<svg {...base}><path d="M3 7h18M3 17h18" /></svg>);
+export const CloseIcon = () => (<svg {...base}><path d="m5 5 14 14M19 5 5 19" /></svg>);
+export const ArrowIcon = ({ className }: { className?: string }) => (<svg {...base} width={16} height={16} className={className}><path d="M4 12h16M14 6l6 6-6 6" /></svg>);
+export const PlusIcon = () => (<svg {...base} width={14} height={14}><path d="M12 5v14M5 12h14" /></svg>);
+export const MinusIcon = () => (<svg {...base} width={14} height={14}><path d="M5 12h14" /></svg>);
+export const CheckIcon = () => (<svg {...base} width={16} height={16}><path d="m5 12 5 5 9-10" /></svg>);
+export const InstagramIcon = () => (<svg {...base}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /></svg>);

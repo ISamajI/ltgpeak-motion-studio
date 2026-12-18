@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette taken from the live Promix site: cream, sand, charcoal. */
+  --color-paper: #fdf6eb;
+  --color-sand: #ead9bf;
+  --color-sand-soft: #f4e9d6;
+  --color-ink: #121110;
+  --color-charcoal: #333333;
+  --color-stone: #6f685d;
+  --color-line: rgba(18, 17, 16, 0.12);
+
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[1440px] px-5 md:px-10;
+}
+@utility display {
+  @apply font-sans font-semibold uppercase leading-[0.9] tracking-[-0.035em];
+}
+@utility eyebrow {
+  @apply text-[11px] font-medium uppercase tracking-[0.22em] text-stone;
+}
+@utility serif {
+  font-family: var(--font-serif);
+  @apply font-normal normal-case italic tracking-[-0.01em];
+}
+@utility btn {
+  @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-[12px] font-semibold uppercase tracking-[0.16em] transition-[background,color,transform,border-color] duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-paper hover:bg-charcoal;
+}
+@utility btn-light {
+  @apply btn bg-paper text-ink hover:bg-sand;
+}
+@utility btn-line {
+  @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper;
+}
+@utility btn-line-light {
+  @apply btn border border-paper/40 text-paper hover:bg-paper hover:text-ink;
+}
+@utility link {
+  @apply underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current;
+}
+@utility chip {
+  @apply inline-flex h-10 cursor-pointer items-center rounded-full border border-ink/20 px-4 text-[13px] font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility prose-pm {
+  @apply text-[15px] leading-relaxed text-charcoal;
+  & p,
+  & ul,
+  & ol,
+  & table {
+    @apply mb-4;
+  }
+  & ul {
+    @apply list-disc pl-5;
+  }
+  & ol {
+    @apply list-decimal pl-5;
+  }
+  & h2,
+  & h3,
+  & h4 {
+    @apply mb-2 mt-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink;
+  }
+  & a {
+    @apply link;
+  }
+  & td,
+  & th {
+    @apply border-b border-line py-2 pr-4 text-left align-top;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 48s linear infinite;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.kenburns {
+  animation: kenburns 2.4s var(--ease-out-expo) both;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-sand-soft) 25%, var(--color-sand) 37%, var(--color-sand-soft) 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee,
+  .kenburns,
+  .skeleton {
+    animation: none;
+  }
+}

@@ -1,0 +1,39 @@
+# Promix storefront (concept rebuild)
+
+A headless storefront for Promix Nutrition: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
+```
+
+## How commerce works
+
+| Concern | Where | Notes |
+| --- | --- | --- |
+| Catalog | `lib/shopify.ts` | Reads the store's public `products.json` and collection endpoints, revalidated every 15 min. No credentials. |
+| Fallback | `lib/seed.ts` | Used only when the store is unreachable. Contains names, handles, "best for" lines and image URLs read from the public site. **No prices, variant ids, ratings or label data** — the UI shows "price on product page" rather than a made-up number, and a banner says the build is a preview. |
+| Cart | `components/store.tsx` | Client-side, persisted in `localStorage`, synced across tabs. |
+| Checkout | `lib/product.ts` → `checkoutUrl` | Shopify cart permalink to the real store checkout. This app never takes payment. With seed data (no variant ids) the button links to the store instead. |
+| Reviews | `lib/reviews.ts` | Integration point, returns `[]`. No testimonials are invented; the UI shows the founder's published statement until a reviews provider is wired in. |
+| Newsletter | `app/api/newsletter/route.ts` | Posts to Klaviyo when `KLAVIYO_PRIVATE_KEY` + `KLAVIYO_LIST_ID` are set; otherwise the form says it is not connected. |
+| Subscriptions | — | Needs the Storefront API (selling plans). Not built; the product page links to the store's subscription page. |
+
+Copy `.env.example` to `.env.local` to configure.
+
+## Content sources
+
+Brand claims (No Artificial Anything, test limits, sourcing, founder quote, 275,000+ customers, GMP, 1% for the Planet, 90 day guarantee) are taken from promixnutrition.com's homepage, Our Standards page and lab-results page. Supplement Facts, ingredients and directions are not reproduced; product pages link to the official label.
+
+The protein calculator uses commonly cited g/kg ranges and is labelled a general estimate. It is not Promix's own calculator.
+
+## Structure
+
+- `app/` — routes: home, `/products/[handle]`, `/collections/[slug]`, `/search`, `/finder`, `/protein-calculator`, `/compare`, `/standards`, `/testing`, `/about`, sitemap, robots.
+- `components/` — header + mega menu, drawers (cart, quick add, mobile menu), search overlay, product card/gallery/purchase panel, home sections, motion primitives.
+- `lib/` — types, Shopify layer, categories + finder logic, search, image loader (Shopify CDN resizing).
+
+## Before production
+
+Not licensed or approved by Promix as-is. Fonts are Inter Tight + Instrument Serif stand-ins (the live site uses Mr Eaves XL Sans, an Adobe font). The hero uses the store's existing hero photo.
