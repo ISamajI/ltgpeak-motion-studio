@@ -34,7 +34,6 @@ const organization = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [catalog, best] = await Promise.all([getCatalog(), getCategoryProducts("best-sellers")]);
-  const all = catalog.products.map(lite);
   return (
     <html lang="en">
       <body>
@@ -44,8 +43,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer />
           <CartDrawer />
           <QuickAddDrawer />
-          <SearchOverlay products={all} />
-          <CompareTray products={all} />
+          <SearchOverlay />
+          <CompareTray />
         </StoreProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
       </body>

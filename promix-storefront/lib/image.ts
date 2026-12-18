@@ -14,3 +14,12 @@ export default function shopifyLoader({ src, width, quality }: { src: string; wi
 export function stripSize(src: string) {
   return src.replace(/_(\d+x\d*|\d*x\d+)(\.(?:png|jpe?g|webp|gif))/i, "$2");
 }
+
+/**
+ * Shopify lists assets on cdn.shopify.com; the same files are served from the
+ * store's own domain under /cdn/shop/. Using the store domain keeps images on
+ * one origin (one connection, and it works behind strict network allowlists).
+ */
+export function firstParty(src: string, shopUrl: string) {
+  return stripSize(src).replace(/^https?:\/\/cdn\.shopify\.com\/s\/files\/\d+\/\d+\/\d+\/(files|products)\//, `${shopUrl}/cdn/shop/$1/`);
+}

@@ -1,7 +1,7 @@
 import { Hero, InterestFinder, ProductTabs } from "@/components/home";
 import { Categories, Marquee, NewsletterSection, Story, Testing, Trust, Voices, type CategoryTile } from "@/components/sections";
 import { RiseLines } from "@/components/motion";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, INTERESTS, productsForInterest, type InterestId } from "@/lib/categories";
 import { getCatalog, getCategoryProducts } from "@/lib/shopify";
 import { getReviews } from "@/lib/reviews";
 import { lite } from "@/lib/product";
@@ -24,6 +24,8 @@ export default async function Home() {
   );
   const storyProduct = catalog.products.find((p) => p.handle === "creatine" && p.images[0]) ?? catalog.products.find((p) => p.images[0]);
 
+  const groups = Object.fromEntries(INTERESTS.map((i) => [i.id, productsForInterest(catalog.products, i.id).slice(0, 4).map(lite)])) as Record<InterestId, ReturnType<typeof lite>[]>;
+
   return (
     <>
       <Hero />
@@ -41,7 +43,7 @@ export default async function Home() {
       <Story image={storyProduct?.images[1] ?? storyProduct?.images[0]} imageAlt={storyProduct?.title ?? "Promix product"} />
       <section className="wrap py-20 md:py-32" aria-label="Product finder">
         <RiseLines as="h2" className="display mb-12 text-[clamp(40px,7vw,112px)] md:mb-16" lines={[<>Find your</>, <span key="b" className="serif">Promix.</span>]} />
-        <InterestFinder products={catalog.products.map(lite)} />
+        <InterestFinder groups={groups} />
       </section>
       <Testing />
       <Voices reviews={reviews} />

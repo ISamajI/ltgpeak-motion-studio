@@ -74,15 +74,15 @@ export const categoryBySlug = (slug: string) => CATEGORIES.find((c) => c.slug ==
 /** Interest groups used by the product finder. Editorial grouping, not advice. */
 export const INTERESTS = [
   { id: "protein", label: "Protein", line: "Powders built around a named protein source.", test: /whey|protein isolate|vegan protein|beef protein|casein/i },
-  { id: "recovery", label: "Recovery", line: "What Promix positions for after training.", test: /recovery|collagen|whey|beef protein|electrolyte/i },
-  { id: "everyday", label: "Everyday nutrition", line: "Daily staples you take without thinking.", test: /debloat|zinc|vitamin|collagen|liposomal|magnesium|omega/i },
+  { id: "recovery", label: "Recovery", line: "What Promix positions for after training.", test: /recovery|collagen|electrolyte|glutamine|bcaa/i },
+  { id: "everyday", label: "Everyday nutrition", line: "Daily staples you take without thinking.", test: /debloat|zinc|vitamin|collagen|liposomal|magnesium|fish oil|greens|d3/i },
   { id: "convenience", label: "Convenience", line: "Bars and single-serve stick packs.", test: /bars?\b|puff|stick|debloat|beets|electrolyte/i },
-  { id: "performance", label: "Performance", line: "For the work itself.", test: /creatine|performance|blood flow|beets|pre-?workout|electrolyte/i },
+  { id: "performance", label: "Performance", line: "For the work itself.", test: /creatine|performance|blood flow|beets|pre-?workout|muscle support|energy/i },
 ] as const;
 
 export type InterestId = (typeof INTERESTS)[number]["id"];
 
 export function productsForInterest(products: Product[], id: InterestId) {
   const interest = INTERESTS.find((i) => i.id === id)!;
-  return products.filter((p) => interest.test.test(`${p.title} ${p.tagline ?? ""} ${p.productType ?? ""}`));
+  return products.filter((p) => interest.test.test(`${p.title} ${p.tagline ?? ""} ${p.productType ?? ""} ${p.tags.join(" ")}`));
 }

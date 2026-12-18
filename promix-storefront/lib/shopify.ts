@@ -5,7 +5,7 @@ import type { Catalog, CategorySlug, Product, Variant } from "./types";
 import { CATEGORIES } from "./categories";
 import { SEED_BEST_SELLERS, SEED_PRODUCTS, SEED_TAGLINES } from "./seed";
 import { SHOP_URL } from "./site";
-import { stripSize } from "./image";
+import { firstParty } from "./image";
 
 /**
  * Commerce integration layer.
@@ -25,6 +25,9 @@ import { stripSize } from "./image";
  */
 
 const REVALIDATE = 900;
+const HIDDEN_TYPES = new Set(["Apparel", "Merchandise", "Gift Card", "Free Gift Card", "Samples"]);
+const HIDDEN_TAGS = new Set(["status:hidden", "omit_in_loop"]);
+const NEW_COLLECTION = "new-supplements";
 
 interface RawVariant {
   id: number;
@@ -43,7 +46,6 @@ interface RawProduct {
   body_html: string | null;
   product_type: string;
   tags: string[] | string;
-  created_at?: string;
   variants: RawVariant[];
   images: { src: string }[];
   options: { name: string; values: string[] }[];
@@ -84,25 +86,23 @@ function normalize(raw: RawProduct): Product {
     compareAtPrice: v.compare_at_price ? parseFloat(v.compare_at_price) : null,
     available: v.available !== false,
     options: [v.option1, v.option2, v.option3].filter((o): o is string => !!o && o !== "Default Title"),
-    image: v.featured_image?.src ? stripSize(v.featured_image.src) : undefined,
+    image: v.featured_image?.src ? firstParty(v.featured_image.src, SHOP_URL) : undefined,
   }));
   const options = (raw.options ?? []).filter((o) => !(o.values.length === 1 && o.values[0] === "Default Title"));
   const base = { title: raw.title, productType: raw.product_type, tags };
   const categories = CATEGORIES.filter((c) => c.slug !== "all" && c.slug !== "best-sellers" && c.match?.(base)).map((c) => c.slug);
-  const created = raw.created_at ? Date.parse(raw.created_at) : 0;
   return {
     handle: raw.handle,
     title: raw.title,
     tagline: SEED_TAGLINES[raw.handle],
     descriptionHtml: clean(raw.body_html),
-    images: raw.images.map((i) => stripSize(i.src)),
+    images: raw.images.map((i) => firstParty(i.src, SHOP_URL)),
     options,
     variants,
     productType: raw.product_type || undefined,
     tags,
     categories,
     source: "live",
-    isNew: created > 0 && Date.now() - created < 1000 * 60 * 60 * 24 * 75,
   };
 }
 
@@ -122,8 +122,18 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
   if (!live) {
     return { products: SEED_PRODUCTS, source: "seed", collections: { "best-sellers": SEED_BEST_SELLERS } };
   }
-  // Skip non-merchandise (gift wrap, shipping protection and similar add-ons).
-  const products = live.filter((p) => p.images.length > 0 && p.variants.some((v) => (v.price ?? 0) > 0));
+  // Supplements and snacks only: skip apparel, merch, gift cards, samples and
+  // anything the store itself marks hidden.
+  const products = live.filter(
+    (p) =>
+      p.images.length > 0 &&
+      p.variants.some((v) => (v.price ?? 0) > 0) &&
+      !HIDDEN_TYPES.has(p.productType ?? "") &&
+      !p.tags.some((t) => HIDDEN_TAGS.has(t)),
+  );
+  const fresh = await fetchJson<{ products: { handle: string }[] }>(`/collections/${NEW_COLLECTION}/products.json?limit=250`);
+  const freshHandles = new Set(fresh?.products?.map((x) => x.handle) ?? []);
+  for (const p of products) p.isNew = freshHandles.has(p.handle);
   const collections: Catalog["collections"] = {};
   await Promise.all(
     CATEGORIES.filter((c) => c.shopifyCollection && c.slug !== "all").map(async (c) => {

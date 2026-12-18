@@ -132,8 +132,29 @@ export function QuickAddDrawer() {
   );
 }
 
-export function SearchOverlay({ products }: { products: ProductLite[] }) {
+let catalogPromise: Promise<ProductLite[]> | null = null;
+/** Loads the slim catalog once, the first time something needs it. */
+function useCatalog(enabled: boolean) {
+  const [products, setProducts] = useState<ProductLite[] | null>(null);
+  useEffect(() => {
+    if (!enabled || products) return;
+    catalogPromise ??= fetch("/api/catalog").then((r) => (r.ok ? r.json() : Promise.reject(new Error("catalog")))) as Promise<ProductLite[]>;
+    let alive = true;
+    catalogPromise.then((p) => alive && setProducts(p)).catch(() => {
+      catalogPromise = null;
+      if (alive) setProducts([]);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [enabled, products]);
+  return products;
+}
+
+export function SearchOverlay() {
   const { searchOpen, setSearchOpen } = useStore();
+  const loaded = useCatalog(searchOpen);
+  const products = useMemo(() => loaded ?? [], [loaded]);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("all");
   const router = useRouter();
@@ -187,9 +208,18 @@ export function SearchOverlay({ products }: { products: ProductLite[] }) {
               ))}
             </div>
             <p className="eyebrow mt-10" aria-live="polite">
-              {q.trim() || cat !== "all" ? `${results.length} result${results.length === 1 ? "" : "s"}` : "Popular right now"}
+              {!loaded ? "Loading" : q.trim() || cat !== "all" ? `${results.length} result${results.length === 1 ? "" : "s"}` : "Popular right now"}
             </p>
-            {list.length === 0 ? (
+            {!loaded ? (
+              <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4" role="status" aria-label="Loading products">
+                {[0, 1, 2, 3].map((i) => (
+                  <li key={i}>
+                    <div className="skeleton aspect-[4/5] rounded-2xl" />
+                    <div className="skeleton mt-3 h-4 w-3/4 rounded-full" />
+                  </li>
+                ))}
+              </ul>
+            ) : list.length === 0 ? (
               <p className="mt-6 max-w-md text-stone">
                 Nothing matches &ldquo;{q}&rdquo;. Try &ldquo;whey&rdquo;, &ldquo;creatine&rdquo; or &ldquo;debloat&rdquo;, or{" "}
                 <Link href="/collections/all" className="link text-ink">
@@ -225,9 +255,10 @@ export function SearchOverlay({ products }: { products: ProductLite[] }) {
   );
 }
 
-export function CompareTray({ products }: { products: ProductLite[] }) {
+export function CompareTray() {
   const { compare, toggleCompare } = useStore();
   const pathname = usePathname();
+  const products = useCatalog(compare.length > 0) ?? [];
   const picked = compare.map((h) => products.find((p) => p.handle === h)).filter((p): p is ProductLite => !!p);
   const show = picked.length > 0 && pathname !== "/compare";
   return (

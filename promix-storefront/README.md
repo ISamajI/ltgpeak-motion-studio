@@ -8,6 +8,10 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
 
+Verified against the live store: the build pulls the real catalog (about 100 supplements and snacks after apparel, merch, samples and hidden items are filtered out), with real prices, variants and photos.
+
+Behind an HTTP proxy, Node's fetch needs `NODE_USE_ENV_PROXY=1` to reach the store at build time.
+
 ## How commerce works
 
 | Concern | Where | Notes |

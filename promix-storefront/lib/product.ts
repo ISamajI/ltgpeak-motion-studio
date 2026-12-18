@@ -23,7 +23,7 @@ export function checkoutUrl(lines: CartLine[]) {
 }
 
 /** Small, serialisable product shape for client components (search, compare). */
-export type ProductLite = Pick<Product, "handle" | "title" | "tagline" | "images" | "categories" | "options" | "variants" | "source" | "isNew" | "productType">;
+export type ProductLite = Pick<Product, "handle" | "title" | "tagline" | "images" | "categories" | "options" | "variants" | "source" | "isNew" | "productType" | "tags">;
 
 export const lite = (p: Product): ProductLite => ({
   handle: p.handle,
@@ -36,4 +36,13 @@ export const lite = (p: Product): ProductLite => ({
   source: p.source,
   isNew: p.isNew,
   productType: p.productType,
+  // Shopper-facing tags only; internal ones (status:hidden, shared_product_…) are dropped.
+  tags: p.tags.filter((t) => !/[:_]/.test(t)),
 });
+
+/** Lightest shape, for site-wide search and the compare tray: one image, price endpoints only. */
+export const slim = (p: Product): ProductLite => {
+  const priced = p.variants.filter((v) => v.price != null).sort((a, b) => (a.price as number) - (b.price as number));
+  const ends = priced.length > 1 ? [priced[0], priced[priced.length - 1]] : p.variants.slice(0, 1);
+  return { ...lite(p), images: p.images.slice(0, 1), variants: ends.map((v) => ({ ...v, image: undefined })) };
+};

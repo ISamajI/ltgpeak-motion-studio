@@ -8,7 +8,7 @@ export function searchProducts(products: ProductLite[], query: string, category 
   return pool
     .map((p) => {
       const title = p.title.toLowerCase();
-      const rest = `${p.tagline ?? ""} ${p.productType ?? ""} ${p.options.flatMap((o) => o.values).join(" ")} ${p.categories.join(" ")}`.toLowerCase();
+      const rest = `${p.tagline ?? ""} ${p.productType ?? ""} ${p.options.flatMap((o) => o.values).join(" ")} ${p.categories.join(" ")} ${p.tags.join(" ")}`.toLowerCase();
       let score = 0;
       for (const t of tokens) {
         if (title.startsWith(t)) score += 6;

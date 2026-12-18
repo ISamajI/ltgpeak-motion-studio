@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { ProductCard } from "./product-card";
 import { Rail } from "./carousel";
 import { ArrowIcon } from "./icons";
-import { INTERESTS, productsForInterest, type InterestId } from "@/lib/categories";
+import { INTERESTS, type InterestId } from "@/lib/categories";
 import type { ProductLite } from "@/lib/product";
 import { HERO_IMAGE } from "@/lib/site";
 
@@ -25,7 +25,7 @@ export function Hero() {
       <motion.div style={{ y }} className="absolute inset-0">
         <Image src={HERO_IMAGE} alt="Promix Debloat stick packs" fill priority sizes="100vw" className="kenburns object-cover object-[70%_center] md:object-center" />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/35" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/55 via-45% to-ink/30" aria-hidden />
       <motion.div style={{ opacity: fade }} className="wrap relative pb-10 md:pb-16">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2, duration: 1 }} className="mb-5 text-[11px] font-medium uppercase tracking-[0.28em] text-paper/80">
           No Artificial Anything™
@@ -94,10 +94,10 @@ export function ProductTabs({ tabs }: { tabs: { id: string; label: string; note:
   );
 }
 
-export function InterestFinder({ products }: { products: ProductLite[] }) {
+export function InterestFinder({ groups }: { groups: Record<InterestId, ProductLite[]> }) {
   const [id, setId] = useState<InterestId>("protein");
   const interest = INTERESTS.find((i) => i.id === id)!;
-  const matches = productsForInterest(products as never, id).slice(0, 4) as unknown as ProductLite[];
+  const matches = groups[id] ?? [];
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-4">
