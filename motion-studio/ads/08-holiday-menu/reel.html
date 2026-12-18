@@ -1,0 +1,404 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Mikonos 08 The Holiday Menu</title>
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/dm-serif-display/400.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/400-italic.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/playfair-display/500-italic.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/montserrat/300.css">
+<link rel="stylesheet" href="../kit/node_modules/@fontsource/montserrat/500.css">
+<script src="../kit/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+:root{--em:#0f3b2e;--em2:#0a2a20;--ink:#12392c;--ivory:#f6f0e3;--gold:#c9a24a;--goldD:#9c7a30;--amber:#f3c27a;--bur:#7a1f2b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--em2)}
+#stage{position:absolute;inset:0;overflow:hidden;perspective:2400px;perspective-origin:540px 960px}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.abs{position:absolute}
+#cshadow{position:absolute;left:110px;top:315px;width:860px;height:1290px;border-radius:30px;background:rgba(2,14,10,.62);filter:blur(34px);transform-origin:430px 645px}
+#cardWrap{position:absolute;left:110px;top:315px;width:860px;height:1290px;transform-origin:430px 645px;perspective:2600px;perspective-origin:430px 645px}
+#front,#back{position:absolute;inset:0}
+.page{position:absolute;left:0;top:0;width:860px;height:1290px;transform-origin:0 50%}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden}
+.paper{position:absolute;inset:0;background-color:var(--ivory);
+  background-image:
+   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .34  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>"),
+   radial-gradient(ellipse 120% 90% at 30% 20%,rgba(255,252,244,.55) 0%,rgba(255,252,244,0) 55%),
+   radial-gradient(ellipse 110% 100% at 50% 50%,rgba(160,128,70,0) 60%,rgba(160,128,70,.16) 100%);
+  background-size:256px 256px,100% 100%,100% 100%;background-blend-mode:multiply,normal,normal}
+.shade{position:absolute;inset:0;background:#2a1e0c;opacity:0}
+.bd1{position:absolute;left:26px;top:26px;right:26px;bottom:26px;border:1.5px solid rgba(201,162,74,.85);border-radius:10px}
+.bd2{position:absolute;left:34px;top:34px;right:34px;bottom:34px;border:1px solid rgba(201,162,74,.45);border-radius:6px}
+.stack{box-shadow:1px 2px 0 #e9e1cf,2px 4px 0 #ddd3be,3px 6px 0 #e7dfcc,4px 8px 0 #d4c9b2}
+.cast{position:absolute;inset:0;border-radius:18px;pointer-events:none;opacity:0}
+/* page layout */
+.lab{position:absolute;left:0;width:860px;top:70px;height:30px;text-align:center;font:500 21px/30px 'Montserrat';letter-spacing:.44em;padding-left:.44em;color:var(--goldD)}
+.lab i{display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);vertical-align:middle;margin:0 22px 4px}
+.lab b{display:inline-block;width:56px;height:1px;background:rgba(201,162,74,.7);vertical-align:middle;margin-bottom:4px}
+.kl{position:absolute;left:58px;top:126px;width:744px;height:744px;border:1.5px solid rgba(201,162,74,.9);border-radius:3px}
+.ph{position:absolute;left:70px;top:138px;width:720px;height:720px;overflow:hidden;background:#ddd;border-radius:2px;
+  box-shadow:0 22px 40px rgba(50,36,12,.30),0 5px 12px rgba(50,36,12,.22)}
+.ph img{position:absolute;left:0;top:0;display:block}
+.row{position:absolute;left:70px;top:906px;width:720px;height:72px;display:flex;align-items:baseline}
+.nm{font:400 50px/72px 'DM Serif Display';color:var(--ink);white-space:nowrap}
+.ld{flex:1;min-width:30px;margin:0 16px;border-bottom:4px dotted rgba(184,146,62,.85);transform:translateY(-12px)}
+.pr{font:500 italic 54px/72px 'Playfair Display';color:var(--goldD);white-space:nowrap}
+.ds{position:absolute;left:70px;top:992px;width:720px;font:300 27px/43px 'Montserrat';color:#47534c}
+.foot{position:absolute;left:0;width:860px;top:1148px;text-align:center}
+.foot svg{display:block;margin:0 auto}
+.foot span{display:block;margin-top:14px;font:500 16px/24px 'Montserrat';letter-spacing:.46em;padding-left:.46em;color:rgba(156,122,48,.85)}
+/* cover */
+.cv{position:absolute;left:0;width:860px;text-align:center}
+#cvWm{top:186px;height:120px;font:400 94px/120px 'DM Serif Display';letter-spacing:.24em;padding-left:.24em;color:var(--ink)}
+#cvRule{left:330px;top:330px;width:200px;height:12px}
+#cvWreath{left:150px;top:400px;width:560px;height:560px}
+#cvT1{top:594px;height:80px;font:400 italic 66px/80px 'Playfair Display';color:var(--ink)}
+#cvT2{top:672px;height:80px;font:400 italic 66px/80px 'Playfair Display';color:var(--ink)}
+#cvLoc{top:1176px;height:28px;font:500 19px/28px 'Montserrat';letter-spacing:.5em;padding-left:.5em;color:var(--goldD)}
+.rib{position:absolute;top:1006px;height:58px;background:linear-gradient(180deg,#5a121d 0%,#8f2a37 22%,#7a1f2b 50%,#5e1520 82%,#4a0f18 100%);
+  border-top:1.5px solid rgba(201,162,74,.8);border-bottom:1.5px solid rgba(201,162,74,.8)}
+#ribL{left:0;width:430px}#ribR{left:430px;width:430px}
+#seal{left:350px;top:955px;width:160px;height:160px}
+.foil{background:linear-gradient(105deg,#8a6720 0%,#9a7830 28%,#b8913c 44%,#cfa94e 50%,#a9853a 58%,#8f6c25 80%,#8a6720 100%);
+  background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+/* back page: CTA + end card */
+.m{position:absolute;left:0;width:860px;text-align:center;overflow:hidden}
+.m>span{display:inline-block}
+#bOrn{left:370px;top:458px;width:120px;height:40px}
+#c1{top:522px;height:96px;font:400 80px/96px 'DM Serif Display';color:var(--ink)}
+#c2{top:618px;height:96px;font:400 80px/96px 'DM Serif Display';color:var(--ink)}
+#c3{top:730px;height:110px;font:500 italic 76px/110px 'Playfair Display'}
+#bRule{left:330px;top:878px;width:200px;height:12px}
+#eKala{top:300px;height:92px;font:400 italic 66px/92px 'Playfair Display';color:var(--bur)}
+#eWm{top:412px;height:130px;font:400 106px/130px 'DM Serif Display';letter-spacing:.2em;color:var(--ink)}
+#eWm span{padding-left:.2em}
+#eRule{left:250px;top:574px;width:360px;height:14px}
+#eUrl{top:628px;height:50px;font:500 34px/50px 'Montserrat';letter-spacing:.12em;color:var(--ink)}
+#ePh{top:690px;height:60px;font:500 44px/60px 'Montserrat';letter-spacing:.12em}
+#eLoc{top:782px;height:32px;font:500 21px/32px 'Montserrat';letter-spacing:.5em;color:var(--goldD)}
+#eLoc span{padding-left:.5em}
+#eSeal{left:375px;top:880px;width:110px;height:110px}
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="cshadow"></div>
+  <div id="cardWrap">
+    <div id="front"></div>
+    <div id="back" class="page">
+      <div class="face stack"><div class="paper"></div><div class="shade"></div><div class="bd1"></div><div class="bd2"></div>
+        <svg id="bOrn" class="abs" viewBox="0 0 120 40"></svg>
+        <div id="c1" class="m"><span>Come try</span></div>
+        <div id="c2" class="m"><span>our specials</span></div>
+        <div id="c3" class="m"><span class="foil">before it's all out!!</span></div>
+        <svg id="bRule" class="abs" viewBox="0 0 200 12"></svg>
+        <div id="eKala" class="m"><span>Kalá Christoúgenna</span></div>
+        <div id="eWm" class="m"><span>MIKONOS</span></div>
+        <svg id="eRule" class="abs" viewBox="0 0 360 14"></svg>
+        <div id="eUrl" class="m"><span>mikonosrestaurant.us</span></div>
+        <div id="ePh" class="m"><span class="foil">(609) 883-9333</span></div>
+        <div id="eLoc" class="m"><span>EWING, NJ</span></div>
+        <svg id="eSeal" class="abs" viewBox="-80 -80 160 160"></svg>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const TOTAL=1000; window.TOTAL=TOTAL;
+const W=1080,H=1920,CW=860,CH=1290;
+const $=s=>document.querySelector(s);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eio=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eout=u=>1-Math.pow(1-u,4);
+const sstep=u=>u*u*(3-2*u);
+
+/* ---------- timing: 3/4 at 120 BPM, 1 bar = 45 frames ---------- */
+const T=[45,225,405,585];          // leaf turns: cover (bar 1), then bars 5, 9, 13
+const TURN=36;
+const FLIP=765, FLIPD=30;           // bar 17: card flips to the back page (finale drop)
+const CTA=795, CTAOUT=886, END=900; // bar 20: end card
+
+/* ---------- dishes ---------- */
+const D=[
+ {lab:'I',name:'Kolokythakia Tiganita',price:'$15',desc:'Golden crispy zucchini chips with homemade tzatziki sauce.',photo:'zucchini-chips.jpg',a:2576/1932,z:1.1,fx:.51,fy:.55},
+ {lab:'II',name:'Greek Grilled Chicken',price:'$28',desc:'Grilled chicken breast, seasonal vegetables and Greek lemon potatoes.',photo:'chicken.jpg',a:2576/1932,z:1.18,fx:.5,fy:.49},
+ {lab:'III',name:'Garídes Lemonátes',price:'$30',desc:'Shrimp in lemon, garlic, olive oil and white wine sauce, over pasta.',photo:'garides-lemonates.jpg',a:1741/1320,z:1.14,fx:.5,fy:.46},
+ {lab:'IV',name:'Salmon &amp; Shrimp',price:'$35',desc:'Salmon and shrimp in lemon butter garlic sauce, over rice and vegetables.',photo:'salmon-shrimp.jpg',a:2576/1932,z:1.0,fx:.53,fy:.5},
+];
+
+/* ---------- svg art ---------- */
+const GRAD=id=>`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="260" y2="0">
+ <stop offset="0" stop-color="#8a6720"/><stop offset=".3" stop-color="#b08c3c"/><stop offset=".46" stop-color="#ecd598"/><stop offset=".5" stop-color="#f7e9bd"/>
+ <stop offset=".56" stop-color="#c9a24a"/><stop offset=".8" stop-color="#93702a"/><stop offset="1" stop-color="#8a6720"/></linearGradient></defs>`;
+function wreath(){   // gold-foil olive/laurel wreath with a few burgundy berries
+  let s=GRAD('gw'); const R=232, r=mulberry32(4);
+  for(const sd of [-1,1]){
+    const n=15; let st=[];
+    for(let k=0;k<=40;k++){const th=(4+k*(156/40))*Math.PI/180; st.push((sd*R*Math.sin(th)).toFixed(1)+' '+(R*Math.cos(th)).toFixed(1));}
+    s+=`<path d="M${st.join(' L')}" fill="none" stroke="url(#gw)" stroke-width="2.2"/>`;
+    for(let k=0;k<n;k++){
+      const th=(8+k*(150/(n-1)))*Math.PI/180;      // angle from the bottom, around the side
+      const x=sd*R*Math.sin(th), y=R*Math.cos(th);
+      const tang=Math.atan2(-Math.sin(th),sd*Math.cos(th))*180/Math.PI;   // direction of travel (toward the top)
+      const sz=1-k/(n*1.6);
+      for(const side of [-1,1]){
+        const a=tang+side*34, L=34*sz, Wd=10*sz;
+        const ox=x+Math.cos(a*Math.PI/180)*L*.55, oy=y+Math.sin(a*Math.PI/180)*L*.55;
+        s+=`<ellipse cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" rx="${L.toFixed(1)}" ry="${Wd.toFixed(1)}" transform="rotate(${a.toFixed(1)} ${ox.toFixed(1)} ${oy.toFixed(1)})" fill="url(#gw)"/>`;
+      }
+      if(k%4===2){ const bx=x-sd*14*Math.cos(th), by=y+14*Math.sin(th)*.2;
+        s+=`<circle cx="${bx.toFixed(1)}" cy="${(by+4).toFixed(1)}" r="5.2" fill="#7a1f2b"/><circle cx="${(bx+7).toFixed(1)}" cy="${(by-4).toFixed(1)}" r="4.4" fill="#8f2a37"/>`; }
+    }
+  }
+  s+=`<path d="M-26 ${R+14} Q0 ${R-2} 26 ${R+14}" fill="none" stroke="url(#gw)" stroke-width="2.4"/>`;
+  return s;
+}
+function sealSVG(id,big){   // burgundy wax seal with an embossed M
+  const r=mulberry32(big?31:32); let pts=[];
+  for(let k=0;k<28;k++){const a=k/28*Math.PI*2, rr=70+r()*7-(k%3===0?4:0); pts.push([Math.cos(a)*rr,Math.sin(a)*rr]);}
+  let d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+'Z';
+  return `<defs><radialGradient id="${id}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#a8323f"/><stop offset=".55" stop-color="#7a1f2b"/><stop offset="1" stop-color="#4e0f19"/></radialGradient></defs>
+  <path d="${d}" fill="url(#${id})" stroke="#5a121d" stroke-width="2" stroke-linejoin="round"/>
+  <circle r="52" fill="none" stroke="#5e1520" stroke-width="5"/><circle r="52" fill="none" stroke="#b5434f" stroke-opacity=".55" stroke-width="1.5" transform="translate(-1.5 -1.5)"/>
+  <text x="1.5" y="24" text-anchor="middle" font-family="DM Serif Display" font-size="68" fill="#b5434f" fill-opacity=".55">M</text>
+  <text x="0" y="22" text-anchor="middle" font-family="DM Serif Display" font-size="68" fill="#4a0e17">M</text>`;
+}
+const sprig=`<svg width="120" height="26" viewBox="-60 -13 120 26">${GRAD('gs')}<path d="M-44 4 Q0 -6 44 4" fill="none" stroke="#c9a24a" stroke-width="1.3"/>
+ ${[-30,-14,2,18,34].map((x,k)=>`<ellipse cx="${x}" cy="${-4+Math.abs(x)*.05}" rx="9" ry="3.2" transform="rotate(${-24+k*3} ${x} 0)" fill="#c9a24a"/><ellipse cx="${x+6}" cy="${6}" rx="8" ry="3" transform="rotate(${22} ${x+6} 6)" fill="#c9a24a" fill-opacity=".85"/>`).join('')}
+ <circle cx="0" cy="-1" r="3" fill="#7a1f2b"/></svg>`;
+const ruleSVG=(w,id)=>`${GRAD(id)}<path d="M0 ${6} H${w/2-18} M${w/2+18} 6 H${w}" stroke="url(#${id})" stroke-width="1.5"/><rect x="${w/2-5}" y="1" width="10" height="10" transform="rotate(45 ${w/2} 6)" fill="url(#${id})"/>`;
+
+/* ---------- build pages ---------- */
+const front=$('#front');
+function mkPage(id,inner,stack){
+  const p=document.createElement('div'); p.className='page'; p.id=id;
+  p.innerHTML=`<div class="face fr stack"><div class="paper"></div><div class="shade"></div><div class="bd1"></div><div class="bd2"></div>${inner}<div class="cast"></div></div>
+   <div class="face bk" style="display:none;transform:scaleX(-1)"><div class="paper"></div><div class="shade"></div></div>`;
+  return p;
+}
+const pages=[];
+// cover
+pages.push(mkPage('cover',`
+  <svg class="abs" style="left:415px;top:132px;width:30px;height:30px" viewBox="-15 -15 30 30"><path d="M0 -14 C1 -3 3 -1 14 0 C3 1 1 3 0 14 C-1 3 -3 1 -14 0 C-3 -1 -1 -3 0 -14Z" fill="#c9a24a"/></svg>
+  <div id="cvWm" class="cv">MIKONOS</div>
+  <svg id="cvRule" class="abs" viewBox="0 0 200 12">${ruleSVG(200,'gr0')}</svg>
+  <svg id="cvWreath" class="abs" viewBox="-280 -280 560 560">${wreath()}</svg>
+  <div id="cvT1" class="cv">The Holiday</div>
+  <div id="cvT2" class="cv">Menu</div>
+  <div id="ribL" class="rib"></div><div id="ribR" class="rib"></div>
+  <svg id="seal" class="abs" viewBox="-80 -80 160 160">${sealSVG('sg1',1)}</svg>
+  <div id="cvLoc" class="cv">EWING, NJ</div>`,false));
+D.forEach((d,i)=>pages.push(mkPage('p'+(i+1),`
+  <div class="lab"><b></b><i></i>COURSE ${d.lab}<i></i><b></b></div>
+  <div class="kl"></div><div class="ph"><img src="../kit/photos/${d.photo}" alt=""></div>
+  <div class="row"><span class="nm">${d.name}</span><span class="ld"></span><span class="pr">${d.price}</span></div>
+  <div class="ds">${d.desc}</div>
+  <div class="foot">${sprig}<span>MIKONOS &nbsp;·&nbsp; THE HOLIDAY MENU</span></div>`,i===3)));
+pages.forEach((p,k)=>{p.style.zIndex=10-k; front.appendChild(p)});
+$('#bOrn').innerHTML=`${GRAD('gb')}<path d="M10 20 H44 M76 20 H110" stroke="url(#gb)" stroke-width="1.4"/><path d="M60 6 C61.5 16 64 18.5 74 20 C64 21.5 61.5 24 60 34 C58.5 24 56 21.5 46 20 C56 18.5 58.5 16 60 6Z" fill="url(#gb)"/>`;
+$('#bRule').innerHTML=ruleSVG(200,'gr1');
+$('#eRule').innerHTML=ruleSVG(360,'gr2');
+$('#eSeal').innerHTML=sealSVG('sg2',0);
+
+const leafEls=pages.map(p=>({p,fr:p.querySelector('.fr'),bk:p.querySelector('.bk'),shF:p.querySelector('.fr .shade'),shB:p.querySelector('.bk .shade'),cast:p.querySelector('.cast')}));
+const imgs=D.map((d,i)=>$(`#p${i+1} .ph img`));
+function placeImg(img,s,a,z,fx,fy){
+  const w=s*z, h=w*a; let l=s/2-fx*w, t=s/2-fy*h;
+  l=Math.min(0,Math.max(s-w,l)); t=Math.min(0,Math.max(s-h,t));
+  img.style.width=w.toFixed(2)+'px'; img.style.height=h.toFixed(2)+'px'; img.style.left=l.toFixed(2)+'px'; img.style.top=t.toFixed(2)+'px';
+}
+
+/* ---------- GSAP: seal pop, ribbon, CTA + end-card masked reveals ---------- */
+const tl=gsap.timeline({paused:true});
+function A(el,f0,dur,from,to){ to=Object.assign({duration:dur/30,immediateRender:false,ease:'power3.out'},to); tl.fromTo(el,from,to,f0/30); }
+const UP={yPercent:112}, IN={yPercent:0};
+gsap.set('#back .m>span',{yPercent:112});
+gsap.set(['#bOrn','#bRule','#eRule','#eSeal'],{opacity:0});
+gsap.set('#seal',{transformOrigin:'50% 50%'});
+A('#seal',27,8,{scale:1},{scale:1.1,ease:'power2.out'});
+A('#seal',33,12,{scale:1.1,opacity:1,y:0},{scale:1.32,opacity:0,y:-18,ease:'power3.in'});
+A('#ribL',32,16,{x:0,opacity:1},{x:-470,opacity:0,ease:'power3.in'});
+A('#ribR',32,16,{x:0,opacity:1},{x:470,opacity:0,ease:'power3.in'});
+// back page CTA, line by line
+A('#bOrn',CTA-4,16,{opacity:0,scale:.6},{opacity:1,scale:1,ease:'expo.out'});
+A('#c1>span',CTA,18,UP,{...IN,ease:'expo.out'});
+A('#c2>span',CTA+7,18,UP,{...IN,ease:'expo.out'});
+A('#c3>span',CTA+15,20,UP,{...IN,ease:'expo.out'});
+A('#bRule',CTA+22,16,{opacity:0,scaleX:.2},{opacity:1,scaleX:1,ease:'power3.inOut'});
+A(['#c1>span','#c2>span','#c3>span'],CTAOUT,12,{yPercent:0},{yPercent:-112,ease:'power3.in',stagger:.03});
+A(['#bOrn','#bRule'],CTAOUT,10,{opacity:1},{opacity:0,ease:'power2.in'});
+// end card
+A('#eKala>span',END+2,18,UP,{...IN,ease:'expo.out'});
+A('#eWm>span',END+6,18,UP,{...IN,ease:'expo.out'});
+A('#eRule',END+11,16,{opacity:0,scaleX:.15},{opacity:1,scaleX:1,ease:'power3.inOut'});
+A('#eUrl>span',END+13,16,UP,{...IN,ease:'expo.out'});
+A('#ePh>span',END+16,16,UP,{...IN,ease:'expo.out'});
+A('#eLoc>span',END+19,15,UP,{...IN,ease:'expo.out'});
+gsap.set('#eSeal',{transformOrigin:'50% 50%'});
+A('#eSeal',END+20,16,{opacity:0,scale:.55,rotation:-12},{opacity:1,scale:1,rotation:0,ease:'expo.out'});
+
+/* ---------- camera poses (held still during dish holds; moves only through the turns) ---------- */
+const PS={x:0,y:1560,rx:26,rz:-9,s:.94};
+const P0={x:0,y:10,rx:7,rz:-1.4,s:.95};
+const PP=[{x:0,y:0,rx:3,rz:.5,s:1},{x:0,y:0,rx:3,rz:-.5,s:1},{x:0,y:0,rx:3,rz:.5,s:1},{x:0,y:0,rx:3,rz:-.5,s:1}];
+const P5={x:0,y:0,rx:2,rz:0,s:1}, P6={x:0,y:0,rx:1,rz:0,s:1.01}, P7={x:0,y:0,rx:.6,rz:0,s:1.03};
+const KEYS=[[0,PS,null],[30,P0,eout],[45,P0,null],[45+TURN,PP[0],eio],[T[1],PP[0],null],[T[1]+TURN,PP[1],eio],[T[2],PP[1],null],[T[2]+TURN,PP[2],eio],
+  [T[3],PP[2],null],[T[3]+TURN,PP[3],eio],[FLIP,PP[3],null],[FLIP+FLIPD,P5,eio],[END,P5,null],[END+30,P6,eio],[TOTAL,P7,u=>u]];
+function cam(f){
+  for(let k=1;k<KEYS.length;k++){const [f1,p1,e]=KEYS[k], [f0,p0]=KEYS[k-1];
+    if(f<=f1){const u=e?e(clamp((f-f0)/Math.max(1,f1-f0))):1; const o={}; for(const q in p1) o[q]=lerp(p0[q],p1[q],u); return o;}}
+  return Object.assign({},KEYS[KEYS.length-1][1]);
+}
+
+/* ---------- background: emerald table, candle bokeh, blurred pine/olive/berries, dust ---------- */
+const base=document.createElement('canvas'); base.width=W; base.height=H;
+(function(){const c=base.getContext('2d');
+  let g=c.createRadialGradient(540,900,80,540,960,1300); g.addColorStop(0,'#145040'); g.addColorStop(.45,'#0f3b2e'); g.addColorStop(1,'#071e17');
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+  // velvet nap: soft diagonal sheen streaks
+  const r=mulberry32(3); c.globalAlpha=.05;
+  for(let k=0;k<40;k++){const x=r()*W, y=r()*H, w=200+r()*500; const gg=c.createRadialGradient(x,y,0,x,y,w); gg.addColorStop(0,r()>.5?'#2c7a5e':'#04140f'); gg.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=gg; c.fillRect(x-w,y-w,2*w,2*w);}
+  c.globalAlpha=1;
+  const id=c.getImageData(0,0,W,H), rr=mulberry32(19);
+  for(let k=0;k<id.data.length;k+=4){const n=(rr()-.5)*9; id.data[k]+=n; id.data[k+1]+=n; id.data[k+2]+=n;}
+  c.putImageData(id,0,0);
+})();
+const fol=document.createElement('canvas'); fol.width=W+200; fol.height=H+200;   // padded for drift
+(function(){const FC=fol.getContext('2d'); const tmp=document.createElement('canvas'); tmp.width=fol.width; tmp.height=fol.height;
+  const c=tmp.getContext('2d'); const r=mulberry32(88); const O=100;
+  const flush=b=>{FC.filter=`blur(${b}px)`; FC.drawImage(tmp,0,0); FC.filter='none'; c.clearRect(0,0,tmp.width,tmp.height);};
+  function pine(x0,y0,ang,len,blur,col){
+    c.save(); c.translate(x0+O,y0+O); c.rotate(ang);
+    c.strokeStyle='#3a2a1a'; c.lineWidth=7; c.beginPath(); c.moveTo(0,0); c.quadraticCurveTo(len*.5,-len*.06,len,0); c.stroke();
+    for(let s=0;s<len;s+=7){const yb=-len*.06*Math.sin(Math.PI*s/len)*1.0, nl=lerp(70,30,s/len);
+      for(const sd of [-1,1]){c.strokeStyle=col[(r()*col.length)|0]; c.lineWidth=3.2; c.beginPath(); c.moveTo(s,yb); c.lineTo(s+nl*.55,yb+sd*nl*(0.75+r()*.3)); c.stroke();}}
+    c.restore(); flush(blur);
+  }
+  function olive(x0,y0,ang,len,blur){
+    c.save(); c.translate(x0+O,y0+O); c.rotate(ang);
+    c.strokeStyle='#6d6a4a'; c.lineWidth=4; c.beginPath(); c.moveTo(0,0); c.quadraticCurveTo(len*.5,len*.08,len,0); c.stroke();
+    for(let s=20;s<len;s+=34){const yb=len*.08*Math.sin(Math.PI*s/len);
+      for(const sd of [-1,1]){c.save(); c.translate(s,yb); c.rotate(sd*(.55+r()*.3)); c.fillStyle=r()>.5?'#5f7246':'#7c8a5c';
+        c.beginPath(); c.ellipse(36,0,40,10,0,0,6.283); c.fill(); c.restore();}}
+    c.restore(); flush(blur);
+  }
+  function berries(x0,y0,n,blur){
+    c.save();
+    for(let k=0;k<n;k++){const x=x0+O+(r()-.5)*70, y=y0+O+(r()-.5)*60, rr=9+r()*7;
+      const g=c.createRadialGradient(x-rr*.35,y-rr*.35,1,x,y,rr); g.addColorStop(0,'#d0505e'); g.addColorStop(.5,'#9a2333'); g.addColorStop(1,'#5a0f1a');
+      c.fillStyle=g; c.beginPath(); c.arc(x,y,rr,0,6.283); c.fill();}
+    c.restore(); flush(blur);
+  }
+  const PINE=['#1a5a3a','#134a2f','#22683f','#0f3d27'];
+  // top-left
+  pine(-60,40,.28,560,7,PINE); olive(-40,250,-.12,430,6); berries(250,190,7,4);
+  // top-right
+  pine(1150,-10,Math.PI-.42,600,9,PINE); pine(1160,200,Math.PI+.1,420,6,PINE); berries(860,150,6,5);
+  // bottom-left
+  pine(-80,1880,-.36,580,8,PINE); olive(-30,1700,.2,400,6); berries(260,1760,7,4);
+  // bottom-right
+  olive(1140,1800,Math.PI+.25,470,7); pine(1160,1960,Math.PI+.5,560,9,PINE); berries(840,1790,6,5);
+})();
+const vig=document.createElement('canvas'); vig.width=W; vig.height=H;
+(function(){const c=vig.getContext('2d'); const g=c.createRadialGradient(540,960,460,540,960,1300); g.addColorStop(0,'rgba(2,10,7,0)'); g.addColorStop(1,'rgba(2,10,7,.72)'); c.fillStyle=g; c.fillRect(0,0,W,H);})();
+function mk(n,seed,f){const r=mulberry32(seed);return Array.from({length:n},()=>f(r))}
+const bok=mk(30,41,r=>{const band=r(); const y=band<.45?r()*360:band<.9?1560+r()*360:r()*H;
+  return {x:r()*W,y,r:28+r()*100,a:.12+r()*.3,ph:r()*6.28,ph2:r()*6.28,sp:.7+r()*.8,par:.2+r()*.5,cream:r()<.15}});
+const dust=mk(70,11,r=>({x:r()*W,y:r()*H,r:.8+r()*1.8,v:5+r()*12,a:.12+r()*.35,ph:r()*6.28,sw:12+r()*26}));
+function flick(t,p,p2,sp){return .74+.14*Math.sin(t*6.1*sp+p)+.08*Math.sin(t*13.7*sp+p2)+.04*Math.sin(t*2.3+p*2)}
+function drawBG(ctx,f,c){
+  const t=f/30; ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  const dx=-c.rz*6, dy=-c.y*.08+Math.sin(t*.12)*6;
+  ctx.drawImage(base,0,0);
+  // build: candles a touch brighter on each page, bloom on the finale drop
+  const page=clamp((f-45)/720), drop=f>=FLIP?Math.exp(-(f-FLIP)/45):0;
+  const glow=.85+.15*page+.45*drop+(f>=END?.1:0);
+  // warm candle light pools
+  ctx.globalCompositeOperation='lighter';
+  const lp=(x,y,rad,a)=>{const g=ctx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,`rgba(243,194,122,${a})`);g.addColorStop(1,'rgba(243,194,122,0)');ctx.fillStyle=g;ctx.fillRect(x-rad,y-rad,2*rad,2*rad)};
+  lp(150+dx*.4,120,900,.13*glow*flick(t,1,2,1)); lp(980+dx*.4,1820,800,.09*glow*flick(t,3,5,.9));
+  for(const b of bok){
+    const x=b.x+dx*b.par*3, y=b.y+dy*b.par+Math.sin(t*.2+b.ph)*6;
+    const a=b.a*glow*flick(t,b.ph,b.ph2,b.sp);
+    const col=b.cream?'255,222,170':'250,186,100';
+    const g=ctx.createRadialGradient(x,y,0,x,y,b.r);
+    g.addColorStop(0,`rgba(${col},${a*.55})`); g.addColorStop(.78,`rgba(${col},${a*.75})`); g.addColorStop(.93,`rgba(${col},${a})`); g.addColorStop(1,`rgba(${col},0)`);
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,b.r,0,6.283); ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+  ctx.drawImage(fol,-100+dx*1.2,-100+dy*1.1);
+  ctx.globalCompositeOperation='lighter';
+  for(const p of dust){const y=((p.y-p.v*t)%(H+40)+H+40)%(H+40)-20, x=p.x+Math.sin(t*.35+p.ph)*p.sw+dx*.6, a=p.a*(.55+.45*Math.sin(t*1.3+p.ph))*glow;
+    const g=ctx.createRadialGradient(x,y,0,x,y,p.r*3);g.addColorStop(0,`rgba(255,226,170,${a})`);g.addColorStop(1,'rgba(255,226,170,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,p.r*3,0,6.283);ctx.fill();}
+  ctx.globalCompositeOperation='source-over';
+  ctx.drawImage(vig,0,0);
+}
+
+/* ---------- per frame ---------- */
+const bg=$('#bg').getContext('2d');
+const wrap=$('#cardWrap'), shadow=$('#cshadow'), frontEl=$('#front'), backEl=$('#back');
+const PROJ=2600;
+function setFoil(sel,pos){document.querySelectorAll(sel).forEach(e=>e.style.backgroundPosition=pos+'% 0')}
+function setGrad(id,off){const g=document.getElementById(id); if(g){g.setAttribute('x1',-260+off); g.setAttribute('x2',260+off);}}
+function seek(f){
+  tl.seek(f/30,false);
+  const c=cam(f), t=f/30;
+  drawBG(bg,f,c);
+  // card flip on the finale drop
+  const fu=eio(clamp((f-FLIP)/FLIPD)), phi=180*fu, lift=1+.045*Math.sin(Math.PI*fu);
+  const showBack=phi>90;
+  frontEl.style.display=showBack?'none':'block';
+  backEl.style.display=showBack?'block':'none';
+  backEl.style.transform='scaleX(-1)'; backEl.style.transformOrigin='50% 50%';
+  const sc=c.s*lift;
+  wrap.style.transform=`translate3d(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px,0) rotateX(${c.rx.toFixed(3)}deg) rotateZ(${c.rz.toFixed(3)}deg) scale(${sc.toFixed(4)}) rotateY(${phi.toFixed(2)}deg)`;
+  const sx=Math.max(.1,Math.abs(Math.cos(phi*Math.PI/180)));
+  shadow.style.transform=`translate(${c.x.toFixed(2)}px,${(c.y+30+30*(lift-1)/.045).toFixed(2)}px) rotateZ(${c.rz.toFixed(3)}deg) scale(${(sc*sx).toFixed(4)},${(sc*.985).toFixed(4)})`;
+  shadow.style.opacity=(.95-.35*(lift-1)/.045).toFixed(3);
+  // flip shading on the back page as it comes round
+  const bsh=backEl.querySelector('.shade'); bsh.style.opacity=showBack?(.28*Math.sin(phi*Math.PI/180)).toFixed(3):0;
+
+  // leaves: cover + pages 1-3 turn on their bar; page 4 flips with the card
+  leafEls.forEach(L=>{L.cast.style.opacity=0});
+  for(let k=0;k<5;k++){
+    const L=leafEls[k];
+    const u=k<4?clamp((f-T[k])/TURN):0;
+    const under=leafEls[k+1];
+    if(k<4&&u>=1){L.p.style.display='none'; continue;}
+    const visible=k===0||f>=T[k-1];          // nothing below the top two pages needs drawing
+    L.p.style.display=visible||k===1?'block':'none';
+    if(u<=0){L.p.style.transform='none'; L.fr.style.display='block'; L.bk.style.display='none'; L.shF.style.opacity=0;
+      if(under) under.cast.style.opacity=0; continue;}
+    const e=eio(u), th=180*e, rad=th*Math.PI/180;
+    const slide=-340*eio(clamp((u-.5)/.5));
+    L.p.style.transform=`translateX(${slide.toFixed(2)}px) rotateY(${(-th).toFixed(3)}deg)`;
+    const backSide=th>90;
+    L.fr.style.display=backSide?'none':'block'; L.bk.style.display=backSide?'block':'none';
+    L.shF.style.opacity=(.24*Math.sin(rad)).toFixed(3); L.shB.style.opacity=(.18*Math.sin(rad)).toFixed(3);
+    // soft shadow sweeping across the page underneath (always zero once the turn lands)
+    if(under){
+      const xr=CW*Math.cos(rad), zr=CW*Math.sin(rad), xe=xr*PROJ/(PROJ-zr)+slide;
+      const a=.42*Math.sin(rad)*(1-clamp((u-.85)/.15)), x0=clamp(xe,0,CW), Lw=90+300*Math.sin(rad);
+      under.cast.style.opacity=1;
+      under.cast.style.background=`linear-gradient(90deg,rgba(20,14,4,0) 0px,rgba(20,14,4,0) ${x0.toFixed(1)}px,rgba(20,14,4,${a.toFixed(3)}) ${(x0+1).toFixed(1)}px,rgba(20,14,4,${(a*.35).toFixed(3)}) ${(x0+Lw*.35).toFixed(1)}px,rgba(20,14,4,0) ${(x0+Lw).toFixed(1)}px)`;
+      if(u>=.999) under.cast.style.opacity=0;
+    }
+  }
+  // photo push-in: only during each dish's hold, never above native pixels
+  D.forEach((d,i)=>{
+    const hs=T[i]+TURN, he=i<3?T[i+1]:FLIP;
+    const u=sstep(clamp((f-hs)/(he-hs)));
+    placeImg(imgs[i],720,d.a,d.z*(1+.055*u),d.fx,d.fy);
+  });
+  // gold-foil sheen: slow sweep on the cover, the CTA line and the end card
+  const sw=(f0,dur)=>lerp(100,0,sstep(clamp((f-f0)/dur)));
+  const cvOff=lerp(-520,520,sstep(clamp((f-4)/56)));
+  setGrad('gw',cvOff); setGrad('gr0',cvOff*.5);
+  setFoil('#c3 .foil',sw(CTA+20,70)); setFoil('#ePh .foil',sw(END+24,60));
+  const eOff=lerp(-420,420,sstep(clamp((f-END-20)/60))); setGrad('gr2',eOff); setGrad('gr1',lerp(-300,300,sstep(clamp((f-CTA-25)/50)))); setGrad('gb',lerp(-200,200,sstep(clamp((f-CTA)/50))));
+}
+window.seek=seek;
+seek(0);
+</script>
+</body></html>
