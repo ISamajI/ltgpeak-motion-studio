@@ -104,7 +104,7 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
   </div>
 </div>
 <script>
-const TOTAL=1000; window.TOTAL=TOTAL;
+const TOTAL=600; window.TOTAL=TOTAL;
 const W=1080,H=1920,CW=860,CH=1290;
 const $=s=>document.querySelector(s);
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -114,11 +114,11 @@ const eio=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 const eout=u=>1-Math.pow(1-u,4);
 const sstep=u=>u*u*(3-2*u);
 
-/* ---------- timing: 3/4 at 120 BPM, 1 bar = 45 frames ---------- */
-const T=[45,225,405,585];          // leaf turns: cover (bar 1), then bars 5, 9, 13
-const TURN=36;
-const FLIP=765, FLIPD=30;           // bar 17: card flips to the back page (finale drop)
-const CTA=795, CTAOUT=886, END=900; // bar 20: end card
+/* ---------- timing (fast cut: 75-frame holds, 20-frame turns) ---------- */
+const T=[30,125,220,315];          // leaf turns: cover (bar 1), then bars 5, 9, 13
+const TURN=20;
+const FLIP=410, FLIPD=20;           // bar 17: card flips to the back page (finale drop)
+const CTA=430, CTAOUT=516, END=526; // bar 20: end card
 
 /* ---------- dishes ---------- */
 const D=[
@@ -216,35 +216,35 @@ const UP={yPercent:112}, IN={yPercent:0};
 gsap.set('#back .m>span',{yPercent:112});
 gsap.set(['#bOrn','#bRule','#eRule','#eSeal'],{opacity:0});
 gsap.set('#seal',{transformOrigin:'50% 50%'});
-A('#seal',27,8,{scale:1},{scale:1.1,ease:'power2.out'});
-A('#seal',33,12,{scale:1.1,opacity:1,y:0},{scale:1.32,opacity:0,y:-18,ease:'power3.in'});
-A('#ribL',32,16,{x:0,opacity:1},{x:-470,opacity:0,ease:'power3.in'});
-A('#ribR',32,16,{x:0,opacity:1},{x:470,opacity:0,ease:'power3.in'});
+A('#seal',15,6,{scale:1},{scale:1.1,ease:'power2.out'});
+A('#seal',19,10,{scale:1.1,opacity:1,y:0},{scale:1.32,opacity:0,y:-18,ease:'power3.in'});
+A('#ribL',19,13,{x:0,opacity:1},{x:-470,opacity:0,ease:'power3.in'});
+A('#ribR',19,13,{x:0,opacity:1},{x:470,opacity:0,ease:'power3.in'});
 // back page CTA, line by line
 A('#bOrn',CTA-4,16,{opacity:0,scale:.6},{opacity:1,scale:1,ease:'expo.out'});
-A('#c1>span',CTA,18,UP,{...IN,ease:'expo.out'});
-A('#c2>span',CTA+7,18,UP,{...IN,ease:'expo.out'});
-A('#c3>span',CTA+15,20,UP,{...IN,ease:'expo.out'});
-A('#bRule',CTA+22,16,{opacity:0,scaleX:.2},{opacity:1,scaleX:1,ease:'power3.inOut'});
+A('#c1>span',CTA,16,UP,{...IN,ease:'expo.out'});
+A('#c2>span',CTA+5,16,UP,{...IN,ease:'expo.out'});
+A('#c3>span',CTA+10,16,UP,{...IN,ease:'expo.out'});
+A('#bRule',CTA+14,14,{opacity:0,scaleX:.2},{opacity:1,scaleX:1,ease:'power3.inOut'});
 A(['#c1>span','#c2>span','#c3>span'],CTAOUT,12,{yPercent:0},{yPercent:-112,ease:'power3.in',stagger:.03});
 A(['#bOrn','#bRule'],CTAOUT,10,{opacity:1},{opacity:0,ease:'power2.in'});
 // end card
-A('#eKala>span',END+2,18,UP,{...IN,ease:'expo.out'});
-A('#eWm>span',END+6,18,UP,{...IN,ease:'expo.out'});
-A('#eRule',END+11,16,{opacity:0,scaleX:.15},{opacity:1,scaleX:1,ease:'power3.inOut'});
-A('#eUrl>span',END+13,16,UP,{...IN,ease:'expo.out'});
-A('#ePh>span',END+16,16,UP,{...IN,ease:'expo.out'});
-A('#eLoc>span',END+19,15,UP,{...IN,ease:'expo.out'});
+A('#eKala>span',END,14,UP,{...IN,ease:'expo.out'});
+A('#eWm>span',END+3,14,UP,{...IN,ease:'expo.out'});
+A('#eRule',END+6,14,{opacity:0,scaleX:.15},{opacity:1,scaleX:1,ease:'power3.inOut'});
+A('#eUrl>span',END+8,14,UP,{...IN,ease:'expo.out'});
+A('#ePh>span',END+10,14,UP,{...IN,ease:'expo.out'});
+A('#eLoc>span',END+12,13,UP,{...IN,ease:'expo.out'});
 gsap.set('#eSeal',{transformOrigin:'50% 50%'});
-A('#eSeal',END+20,16,{opacity:0,scale:.55,rotation:-12},{opacity:1,scale:1,rotation:0,ease:'expo.out'});
+A('#eSeal',END+13,14,{opacity:0,scale:.55,rotation:-12},{opacity:1,scale:1,rotation:0,ease:'expo.out'});
 
 /* ---------- camera poses (held still during dish holds; moves only through the turns) ---------- */
 const PS={x:0,y:1560,rx:26,rz:-9,s:.94};
 const P0={x:0,y:10,rx:7,rz:-1.4,s:.95};
 const PP=[{x:0,y:0,rx:3,rz:.5,s:1},{x:0,y:0,rx:3,rz:-.5,s:1},{x:0,y:0,rx:3,rz:.5,s:1},{x:0,y:0,rx:3,rz:-.5,s:1}];
 const P5={x:0,y:0,rx:2,rz:0,s:1}, P6={x:0,y:0,rx:1,rz:0,s:1.01}, P7={x:0,y:0,rx:.6,rz:0,s:1.03};
-const KEYS=[[0,PS,null],[30,P0,eout],[45,P0,null],[45+TURN,PP[0],eio],[T[1],PP[0],null],[T[1]+TURN,PP[1],eio],[T[2],PP[1],null],[T[2]+TURN,PP[2],eio],
-  [T[3],PP[2],null],[T[3]+TURN,PP[3],eio],[FLIP,PP[3],null],[FLIP+FLIPD,P5,eio],[END,P5,null],[END+30,P6,eio],[TOTAL,P7,u=>u]];
+const KEYS=[[0,PS,null],[18,P0,eout],[T[0],P0,null],[T[0]+TURN,PP[0],eio],[T[1],PP[0],null],[T[1]+TURN,PP[1],eio],[T[2],PP[1],null],[T[2]+TURN,PP[2],eio],
+  [T[3],PP[2],null],[T[3]+TURN,PP[3],eio],[FLIP,PP[3],null],[FLIP+FLIPD,P5,eio],[END,P5,null],[END+20,P6,eio],[TOTAL,P7,u=>u]];
 function cam(f){
   for(let k=1;k<KEYS.length;k++){const [f1,p1,e]=KEYS[k], [f0,p0]=KEYS[k-1];
     if(f<=f1){const u=e?e(clamp((f-f0)/Math.max(1,f1-f0))):1; const o={}; for(const q in p1) o[q]=lerp(p0[q],p1[q],u); return o;}}
@@ -314,7 +314,7 @@ function drawBG(ctx,f,c){
   const dx=-c.rz*6, dy=-c.y*.08+Math.sin(t*.12)*6;
   ctx.drawImage(base,0,0);
   // build: light a touch brighter on each page, bloom on the finale drop
-  const page=clamp((f-45)/720), drop=f>=FLIP?Math.exp(-(f-FLIP)/45):0;
+  const page=clamp((f-T[0])/(FLIP-T[0])), drop=f>=FLIP?Math.exp(-(f-FLIP)/45):0;
   const glow=.85+.15*page+.45*drop+(f>=END?.1:0);
   // warm golden-hour light pools
   ctx.globalCompositeOperation='lighter';
@@ -391,14 +391,14 @@ function seek(f){
   D.forEach((d,i)=>{
     const hs=T[i]+TURN, he=i<3?T[i+1]:FLIP;
     const u=sstep(clamp((f-hs)/(he-hs)));
-    placeImg(imgs[i],720,d.a,d.z*(1+.055*u),d.fx,d.fy);
+    placeImg(imgs[i],720,d.a,d.z*(1+.03*u),d.fx,d.fy);
   });
   // gold-foil sheen: slow sweep on the cover, the CTA line and the end card
   const sw=(f0,dur)=>lerp(100,0,sstep(clamp((f-f0)/dur)));
-  const cvOff=lerp(-520,520,sstep(clamp((f-4)/56)));
+  const cvOff=lerp(-520,520,sstep(clamp((f-2)/28)));
   setGrad('gw',cvOff); setGrad('gr0',cvOff*.5);
-  setFoil('#c3 .foil',sw(CTA+20,70)); setFoil('#ePh .foil',sw(END+24,60));
-  const eOff=lerp(-420,420,sstep(clamp((f-END-20)/60))); setGrad('gr2',eOff); setGrad('gr1',lerp(-300,300,sstep(clamp((f-CTA-25)/50)))); setGrad('gb',lerp(-200,200,sstep(clamp((f-CTA)/50))));
+  setFoil('#c3 .foil',sw(CTA+12,50)); setFoil('#ePh .foil',sw(END+12,40));
+  const eOff=lerp(-420,420,sstep(clamp((f-END-12)/40))); setGrad('gr2',eOff); setGrad('gr1',lerp(-300,300,sstep(clamp((f-CTA-15)/40)))); setGrad('gb',lerp(-200,200,sstep(clamp((f-CTA)/40))));
 }
 window.seek=seek;
 seek(0);
