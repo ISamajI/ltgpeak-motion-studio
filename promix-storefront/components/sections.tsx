@@ -6,6 +6,7 @@ import { ArrowIcon } from "./icons";
 import { ProductImage } from "./product-image";
 import { EXTERNAL, NO_LIST } from "@/lib/site";
 import type { Review } from "@/lib/reviews";
+import { ReviewCard } from "./reviews";
 
 export function Marquee({ dark }: { dark?: boolean }) {
   const row = (
@@ -197,11 +198,19 @@ export function Testing() {
 }
 
 export function Voices({ reviews }: { reviews: Review[] }) {
+  const quote = (
+    <figure>
+      <blockquote className="serif text-[clamp(26px,3.4vw,50px)] leading-[1.12] text-ink">
+        &ldquo;I founded Promix in 2011 because I couldn&rsquo;t find products that matched my standards for ingredient quality, science-backed performance and safety for my athletes. Every Promix product is designed to the exact standards of our athletes, based on the latest research, with traceable testing on every batch.&rdquo;
+      </blockquote>
+      <figcaption className="mt-8 text-[13px] uppercase tracking-[0.16em] text-stone">Albert Matheny, MS, RD, CSCS — Founder and CEO</figcaption>
+    </figure>
+  );
   return (
     <section className="wrap py-20 md:py-32" aria-labelledby="voices-h">
       <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="eyebrow mb-6">{reviews.length ? "Verified reviews" : "In their words"}</p>
+        <div className="min-w-0 lg:col-span-4">
+          <p className="eyebrow mb-6">{reviews.length ? "Recent 5-star reviews" : "In their words"}</p>
           <h2 id="voices-h" className="display text-[clamp(38px,4.6vw,72px)]">
             <Counter to={275000} suffix="+" />
             <br />
@@ -211,36 +220,32 @@ export function Voices({ reviews }: { reviews: Review[] }) {
           <a href={EXTERNAL.returns} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block text-[12px] text-stone">
             *Terms apply. Read policy.
           </a>
+          {reviews.length > 0 && <p className="mt-8 max-w-xs text-[12px] leading-relaxed text-stone">The latest 5-star reviews from verified buyers, one per product, unedited. Every review, at every rating, is on each product page.</p>}
         </div>
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           {reviews.length ? (
-            <ul className="grid gap-5 md:grid-cols-2">
-              {reviews.slice(0, 4).map((r, i) => (
-                <li key={i} className="rounded-3xl bg-sand-soft p-7">
-                  <p aria-label={`${r.rating} out of 5 stars`} className="text-[14px] tracking-[0.2em]">
-                    {"★".repeat(Math.round(r.rating))}
-                    <span className="opacity-20">{"★".repeat(5 - Math.round(r.rating))}</span>
-                  </p>
-                  <blockquote className="mt-4 text-[17px] leading-relaxed">{r.body}</blockquote>
-                  <p className="mt-5 text-[13px] text-stone">
-                    {r.author}
-                    {r.verified ? " · Verified buyer" : ""} ·{" "}
-                    <Link className="link" href={`/products/${r.productHandle}`}>
-                      {r.productTitle}
-                    </Link>
-                  </p>
+            <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0">
+              {reviews.map((r, i) => (
+                <li key={r.id} className="w-[82vw] shrink-0 snap-start md:w-auto">
+                  <Reveal delay={(i % 2) * 0.08} className="h-full">
+                    <div className="h-full rounded-3xl bg-sand-soft p-7 md:p-8">
+                      <ReviewCard
+                        review={r}
+                        showProduct={
+                          r.productHandle ? (
+                            <Link href={`/products/${r.productHandle}#reviews`} className="link mt-3 inline-block text-[13px] font-medium">
+                              {r.productTitle}
+                            </Link>
+                          ) : null
+                        }
+                      />
+                    </div>
+                  </Reveal>
                 </li>
               ))}
             </ul>
           ) : (
-            <Reveal>
-              <figure>
-                <blockquote className="serif text-[clamp(26px,3.4vw,50px)] leading-[1.12] text-ink">
-                  &ldquo;I founded Promix in 2011 because I couldn&rsquo;t find products that matched my standards for ingredient quality, science-backed performance and safety for my athletes. Every Promix product is designed to the exact standards of our athletes, based on the latest research, with traceable testing on every batch.&rdquo;
-                </blockquote>
-                <figcaption className="mt-8 text-[13px] uppercase tracking-[0.16em] text-stone">Albert Matheny, MS, RD, CSCS — Founder and CEO</figcaption>
-              </figure>
-            </Reveal>
+            <Reveal>{quote}</Reveal>
           )}
         </div>
       </div>

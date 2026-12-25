@@ -5,7 +5,8 @@ import { ProductCard } from "@/components/product-card";
 import { Rail } from "@/components/carousel";
 import { Reveal } from "@/components/motion";
 import { getCatalog, getProduct } from "@/lib/shopify";
-import { getReviews } from "@/lib/reviews";
+import { getRatings } from "@/lib/reviews";
+import { RatingSummary, ReviewList } from "@/components/reviews";
 import { lite, priceRange } from "@/lib/product";
 import { EXTERNAL, FDA_NOTE, SITE_URL } from "@/lib/site";
 
@@ -35,8 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { handle } = await params;
-  const [product, catalog, reviews] = await Promise.all([getProduct(handle), getCatalog(), getReviews(handle)]);
+  const [product, catalog, ratings] = await Promise.all([getProduct(handle), getCatalog(), getRatings()]);
   if (!product) notFound();
+  const rating = ratings[product.handle];
 
   const related = catalog.products
     .filter((p) => p.handle !== product.handle)
@@ -55,6 +57,7 @@ export default async function ProductPage({ params }: Props) {
     description: plain(product.descriptionHtml) ?? product.tagline,
     brand: { "@type": "Brand", name: "Promix Nutrition" },
     url: `${SITE_URL}/products/${product.handle}`,
+    ...(rating && { aggregateRating: { "@type": "AggregateRating", ratingValue: Number(rating.average.toFixed(2)), reviewCount: rating.count, bestRating: 5, worstRating: 1 } }),
     ...(range && {
       offers: {
         "@type": "AggregateOffer",
@@ -143,27 +146,22 @@ export default async function ProductPage({ params }: Props) {
         />
       </ProductView>
 
-      <section className="wrap mt-24 border-t border-line py-16 md:mt-32 md:py-24" aria-labelledby="reviews-h">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <h2 id="reviews-h" className="display text-[clamp(32px,4vw,60px)] lg:col-span-5">
-            Customer <span className="serif">reviews.</span>
-          </h2>
-          <div className="lg:col-span-7">
-            {reviews.length ? (
-              <ul className="space-y-8">
-                {reviews.map((r, i) => (
-                  <li key={i} className="border-b border-line pb-8">
-                    <p aria-label={`${r.rating} out of 5 stars`} className="tracking-[0.2em]">{"★".repeat(Math.round(r.rating))}</p>
-                    <blockquote className="mt-3 text-[17px] leading-relaxed">{r.body}</blockquote>
-                    <p className="mt-3 text-[13px] text-stone">{r.author}{r.verified ? " · Verified buyer" : ""}</p>
-                  </li>
-                ))}
-              </ul>
+      <section id="reviews" className="wrap mt-24 scroll-mt-24 border-t border-line py-16 md:mt-32 md:py-24" aria-labelledby="reviews-h">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="reviews-h" className="display mb-8 text-[clamp(32px,4vw,60px)]">
+              Customer <span className="serif">reviews.</span>
+            </h2>
+            {rating && <RatingSummary rating={rating} />}
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            {rating ? (
+              <ReviewList handle={product.handle} />
             ) : (
               <p className="max-w-lg text-[16px] leading-relaxed text-charcoal">
-                Verified customer reviews for this product live on Promix&rsquo;s store. They aren&rsquo;t mirrored in this build, and we don&rsquo;t write our own.{" "}
+                No reviews are available for this product yet.{" "}
                 <a className="link" href={official} target="_blank" rel="noopener noreferrer">
-                  Read reviews on promixnutrition.com
+                  See it on promixnutrition.com
                 </a>
                 .
               </p>

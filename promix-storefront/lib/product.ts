@@ -23,7 +23,7 @@ export function checkoutUrl(lines: CartLine[]) {
 }
 
 /** Small, serialisable product shape for client components (search, compare). */
-export type ProductLite = Pick<Product, "handle" | "title" | "tagline" | "images" | "categories" | "options" | "variants" | "source" | "isNew" | "productType" | "tags">;
+export type ProductLite = Pick<Product, "handle" | "title" | "tagline" | "images" | "categories" | "options" | "variants" | "source" | "isNew" | "productType" | "tags" | "rating">;
 
 export const lite = (p: Product): ProductLite => ({
   handle: p.handle,
@@ -36,6 +36,7 @@ export const lite = (p: Product): ProductLite => ({
   source: p.source,
   isNew: p.isNew,
   productType: p.productType,
+  rating: p.rating,
   // Shopper-facing tags only; internal ones (status:hidden, shared_product_…) are dropped.
   tags: p.tags.filter((t) => !/[:_]/.test(t)),
 });

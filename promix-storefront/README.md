@@ -20,7 +20,7 @@ Behind an HTTP proxy, Node's fetch needs `NODE_USE_ENV_PROXY=1` to reach the sto
 | Fallback | `lib/seed.ts` | Used only when the store is unreachable. Contains names, handles, "best for" lines and image URLs read from the public site. **No prices, variant ids, ratings or label data** — the UI shows "price on product page" rather than a made-up number, and a banner says the build is a preview. |
 | Cart | `components/store.tsx` | Client-side, persisted in `localStorage`, synced across tabs. |
 | Checkout | `lib/product.ts` → `checkoutUrl` | Shopify cart permalink to the real store checkout. This app never takes payment. With seed data (no variant ids) the button links to the store instead. |
-| Reviews | `lib/reviews.ts` | Integration point, returns `[]`. No testimonials are invented; the UI shows the founder's published statement until a reviews provider is wired in. |
+| Reviews | `lib/reviews.ts` | Junip, the provider the store already uses, read with the store's public widget key (`JUNIP_STORE_KEY` overrides it). Ratings show on cards, product pages and in Product JSON-LD. Product pages list every review newest-first, loaded on scroll through `/api/reviews/[handle]`. The homepage shows the latest 5-star verified-buyer reviews and says so. Rewarded reviews are labelled. If Junip is unreachable the UI falls back to the founder's statement. |
 | Newsletter | `app/api/newsletter/route.ts` | Posts to Klaviyo when `KLAVIYO_PRIVATE_KEY` + `KLAVIYO_LIST_ID` are set; otherwise the form says it is not connected. |
 | Subscriptions | — | Needs the Storefront API (selling plans). Not built; the product page links to the store's subscription page. |
 

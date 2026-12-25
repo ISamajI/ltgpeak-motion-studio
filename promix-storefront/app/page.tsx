@@ -3,14 +3,14 @@ import { Categories, Marquee, NewsletterSection, Story, Testing, Trust, Voices, 
 import { RiseLines } from "@/components/motion";
 import { CATEGORIES, INTERESTS, productsForInterest, type InterestId } from "@/lib/categories";
 import { getCatalog, getCategoryProducts } from "@/lib/shopify";
-import { getReviews } from "@/lib/reviews";
+import { getRecentFiveStarReviews } from "@/lib/reviews";
 import { lite } from "@/lib/product";
 import type { CategorySlug } from "@/lib/types";
 
 const TILE_ORDER: CategorySlug[] = ["protein", "creatine", "protein-bars", "gut-health", "blood-flow", "vitamins-supplements", "best-sellers"];
 
 export default async function Home() {
-  const [catalog, best, reviews] = await Promise.all([getCatalog(), getCategoryProducts("best-sellers"), getReviews()]);
+  const [catalog, best, reviews] = await Promise.all([getCatalog(), getCategoryProducts("best-sellers"), getRecentFiveStarReviews(6)]);
   const newest = catalog.products.filter((p) => p.isNew);
   const used = new Set<string>();
   const tiles: CategoryTile[] = await Promise.all(

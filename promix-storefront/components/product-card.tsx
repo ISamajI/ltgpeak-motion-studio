@@ -5,6 +5,7 @@ import { ProductImage } from "./product-image";
 import { PlusIcon, CheckIcon } from "./icons";
 import { priceRange, type ProductLite } from "@/lib/product";
 import { money } from "@/lib/site";
+import { RatingInline } from "./reviews";
 
 export function PriceLine({ product }: { product: ProductLite }) {
   const range = priceRange(product as never);
@@ -63,6 +64,7 @@ export function ProductCard({ product, priority, sizes = "(min-width:1024px) 25v
         </h3>
         {product.tagline && <p className="text-[13px] leading-snug text-stone">{product.tagline}</p>}
         {flavors.length > 1 && <p className="text-[12px] text-stone">{flavors.length} flavors</p>}
+        <RatingInline rating={product.rating} className="pt-1 text-[12px]" />
         <p className="mt-auto pt-2 text-[14px] font-medium tabular-nums">
           <PriceLine product={product} />
         </p>

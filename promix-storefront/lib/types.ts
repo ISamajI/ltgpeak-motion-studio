@@ -40,6 +40,8 @@ export interface Product {
   /** "live" = synced from the Shopify catalog, "seed" = verified fixture. */
   source: "live" | "seed";
   isNew?: boolean;
+  /** Average rating and review count from the store's reviews provider. */
+  rating?: { average: number; count: number };
 }
 
 export interface Catalog {

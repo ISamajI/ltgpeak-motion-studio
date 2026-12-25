@@ -4,6 +4,7 @@ import { useStore } from "./store";
 import { ProductImage } from "./product-image";
 import { PriceLine } from "./product-card";
 import { CloseIcon } from "./icons";
+import { RatingInline } from "./reviews";
 import { CATEGORIES } from "@/lib/categories";
 import type { ProductLite } from "@/lib/product";
 
@@ -18,6 +19,7 @@ export function CompareTable({ products }: { products: ProductLite[] }) {
     { label: "Best for", cell: (p) => p.tagline ?? "—" },
     { label: "Category", cell: catName },
     { label: "Price", cell: (p) => <PriceLine product={p} /> },
+    { label: "Rating", cell: (p) => (p.rating ? <RatingInline rating={p.rating} /> : "—") },
     { label: "Flavors", cell: (p) => opt(p, /flavou?r/i)?.join(", ") ?? (p.source === "seed" ? "See product page" : "Single flavor") },
     { label: "Sizes", cell: (p) => opt(p, /size|serving|count|pack/i)?.join(", ") ?? (p.source === "seed" ? "See product page" : "One size") },
     { label: "Best seller", cell: (p) => (p.categories.includes("best-sellers") ? "Yes" : "—") },

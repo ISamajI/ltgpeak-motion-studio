@@ -9,6 +9,7 @@ import { ProductImage } from "./product-image";
 import { PlusIcon } from "./icons";
 import { firstAvailable, type ProductLite } from "@/lib/product";
 import { money } from "@/lib/site";
+import { RatingInline } from "./reviews";
 
 function Gallery({ images, title, active, setActive }: { images: string[]; title: string; active: number; setActive: (i: number) => void }) {
   const [zoom, setZoom] = useState(false);
@@ -126,6 +127,11 @@ export function ProductView({ product, images, children }: { product: ProductLit
           </nav>
           {product.isNew && <p className="eyebrow mb-3">New arrival</p>}
           <h1 className="display text-[clamp(34px,4.2vw,64px)]">{product.title}</h1>
+          {product.rating && (
+            <a href="#reviews" className="mt-4 inline-block text-[14px] underline-offset-4 hover:underline">
+              <RatingInline rating={product.rating} />
+            </a>
+          )}
           {product.tagline && (
             <p className="mt-4 text-[17px] text-charcoal">
               <span className="serif mr-2 text-[20px] text-stone">Best for</span>

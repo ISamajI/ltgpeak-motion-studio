@@ -6,6 +6,7 @@ import { CATEGORIES } from "./categories";
 import { SEED_BEST_SELLERS, SEED_PRODUCTS, SEED_TAGLINES } from "./seed";
 import { SHOP_URL } from "./site";
 import { firstParty } from "./image";
+import { getRatings } from "./reviews";
 
 /**
  * Commerce integration layer.
@@ -133,7 +134,12 @@ export const getCatalog = cache(async (): Promise<Catalog> => {
   );
   const fresh = await fetchJson<{ products: { handle: string }[] }>(`/collections/${NEW_COLLECTION}/products.json?limit=250`);
   const freshHandles = new Set(fresh?.products?.map((x) => x.handle) ?? []);
-  for (const p of products) p.isNew = freshHandles.has(p.handle);
+  const ratings = await getRatings();
+  for (const p of products) {
+    p.isNew = freshHandles.has(p.handle);
+    const r = ratings[p.handle];
+    if (r) p.rating = { average: r.average, count: r.count };
+  }
   const collections: Catalog["collections"] = {};
   await Promise.all(
     CATEGORIES.filter((c) => c.shopifyCollection && c.slug !== "all").map(async (c) => {
